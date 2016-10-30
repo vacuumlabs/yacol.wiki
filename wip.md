@@ -10,14 +10,7 @@ Yet Another COroutine Library with some unique features.
 There are many issues, which you cannot solve by Promises. Yacol attempts to solve some of them:
 
 ### Proper notion of termination
-imagine you see in the code:
-```javascript
-await doSomeJob()
-```
-It would be a valuable property, if after `await` finishes, you could be sure, that all the work related to
-`doSomeJob()` has (succesfully) ended. Sadly, Promises do not guarantee this. If `doSomeWork()`
-creates a danglig Promise (i.e. Promise with no `.then` and not `await`ed), this will continue running
-even after `doSomeJob()` have 'oficially' ended.
+
 
 ### Awesome stacktraces
 TLDR: Compared to crippled async stacktraces, yacol provides information that really helps you. Take a look at [here](#stacktraces)
@@ -130,8 +123,18 @@ const cor1 = run(function*() {
 After running this, `cor4` and `cor3` are failed (`cor3` caught the error, but rethrowed it), `cor2`
 ended successfully with result 42. Error handler of `cor1` is never executed.
 
-## Coroutine Termination
-Coroutine terminates only after it's generator returns and all the child coroutines terminates.
+# Coroutine Termination
+
+imagine you see in the code:
+```javascript
+await doSomeJob()
+```
+It would be a valuable property, if after `await` finishes, you could be sure, that all the work related to
+`doSomeJob()` has (succesfully) ended. Sadly, Promises do not guarantee this. If `doSomeWork()`
+creates a danglig Promise (i.e. Promise with no `.then` and not `await`ed), this will continue running
+even after `doSomeJob()` have 'oficially' ended.
+
+In Yacol, coroutine terminates only after it's generator returns and all the child coroutines terminates.
 Simple example illustrating this:
 
 ```javascript
